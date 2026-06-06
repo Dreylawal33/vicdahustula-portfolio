@@ -1,0 +1,2166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VICDAHUSTULA — Web3 Growth Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ============================================================
+   RESET & BASE
+============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --blue: #00D4FF;
+  --blue-dim: rgba(0,212,255,0.15);
+  --blue-glow: rgba(0,212,255,0.4);
+  --white: #ffffff;
+  --black: #000000;
+  --bg: #040810;
+  --bg2: #060c18;
+  --bg3: #0a1428;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(0,212,255,0.18);
+  --text: rgba(255,255,255,0.92);
+  --text-dim: rgba(255,255,255,0.55);
+  --text-faint: rgba(255,255,255,0.25);
+  --nav-h: 68px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+  --font-display: 'Orbitron', sans-serif;
+  --font-ui: 'Rajdhani', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+[data-theme="light"] {
+  --bg: #f0f4ff;
+  --bg2: #e8eeff;
+  --bg3: #dde6ff;
+  --glass: rgba(0,0,0,0.04);
+  --glass-border: rgba(0,100,180,0.22);
+  --text: rgba(10,20,50,0.95);
+  --text-dim: rgba(10,20,50,0.6);
+  --text-faint: rgba(10,20,50,0.3);
+  --blue: #0090cc;
+  --blue-dim: rgba(0,144,204,0.12);
+  --blue-glow: rgba(0,144,204,0.35);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; border: none; background: none; }
+
+/* ============================================================
+   CANVAS BACKGROUND
+============================================================ */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   NAVIGATION
+============================================================ */
+#navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(16px, 4vw, 48px);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  background: rgba(4,8,16,0.75);
+  border-bottom: 1px solid var(--glass-border);
+  transition: all var(--transition);
+}
+[data-theme="light"] #navbar {
+  background: rgba(240,244,255,0.82);
+}
+#navbar.shrink {
+  height: 54px;
+  box-shadow: 0 4px 40px rgba(0,212,255,0.08);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: clamp(14px,2vw,17px);
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: clamp(12px, 2vw, 28px);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+.nav-links a {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: var(--text-dim);
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+.nav-links a:hover,
+.nav-links a.active { color: var(--blue); }
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.theme-toggle {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text-dim);
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.theme-toggle:hover { color: var(--blue); border-color: var(--blue); }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+}
+.hamburger span {
+  width: 22px; height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: all var(--transition);
+  display: block;
+}
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: var(--nav-h);
+  left: 0; right: 0;
+  z-index: 999;
+  background: rgba(4,8,16,0.97);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 16px 24px 24px;
+  flex-direction: column;
+  gap: 4px;
+}
+[data-theme="light"] .mobile-nav { background: rgba(240,244,255,0.97); }
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: var(--text-dim);
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--glass-border);
+  transition: color var(--transition);
+}
+.mobile-nav a:hover { color: var(--blue); }
+
+/* ============================================================
+   HERO / HEADER
+============================================================ */
+#hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: clamp(48px, 8vh, 90px);
+  overflow: hidden;
+}
+
+.hero-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: url('https://pbs.twimg.com/profile_banners/1742248700133388288/1761347562/1500x500');
+  background-size: cover;
+  background-position: center 35%;
+  background-repeat: no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    rgba(4,8,16,0.45) 0%,
+    rgba(4,8,16,0.55) 40%,
+    rgba(4,8,16,0.85) 75%,
+    rgba(4,8,16,1) 100%
+  );
+}
+[data-theme="light"] .hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(240,244,255,0.35) 0%,
+    rgba(240,244,255,0.55) 40%,
+    rgba(240,244,255,0.88) 75%,
+    rgba(240,244,255,1) 100%
+  );
+}
+
+.hero-glow {
+  position: absolute;
+  inset: 0; z-index: 3;
+  background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(0,212,255,0.08) 0%, transparent 70%);
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+@keyframes pulseGlow {
+  0%,100% { opacity: 0.7; }
+  50% { opacity: 1.2; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+  padding: 0 clamp(16px,5vw,48px);
+}
+
+/* Profile image */
+.profile-wrap {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.profile-ring {
+  position: relative;
+  width: clamp(110px, 20vw, 150px);
+  height: clamp(110px, 20vw, 150px);
+}
+
+.profile-ring::before,
+.profile-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: linear-gradient(135deg, var(--blue), transparent, var(--blue)) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  animation: spinRing 4s linear infinite;
+}
+.profile-ring::after {
+  inset: -8px;
+  border-width: 1px;
+  opacity: 0.4;
+  animation: spinRing 7s linear infinite reverse;
+}
+@keyframes spinRing {
+  to { transform: rotate(360deg); }
+}
+
+.profile-ring img {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 40px var(--blue-glow), 0 0 80px rgba(0,212,255,0.15);
+  animation: float 5s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-tag {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: clamp(11px,1.5vw,13px);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--blue);
+  text-transform: uppercase;
+  background: var(--blue-dim);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  padding: 5px 18px;
+  margin-bottom: 14px;
+}
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 8vw, 72px);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  color: var(--white);
+  text-shadow: 0 0 60px rgba(0,212,255,0.3);
+  margin-bottom: 12px;
+}
+[data-theme="light"] .hero-name { color: #0a1432; }
+
+.hero-roles {
+  font-family: var(--font-ui);
+  font-size: clamp(13px, 2.2vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.hero-roles span { color: var(--blue); }
+
+.hero-desc {
+  font-size: clamp(14px, 1.8vw, 16px);
+  color: var(--text-dim);
+  max-width: 600px;
+  margin: 0 auto 28px;
+  line-height: 1.7;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px,2vw,20px);
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+.stat-pill {
+  font-family: var(--font-ui);
+  font-size: clamp(11px,1.4vw,13px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  padding: 6px 16px;
+  backdrop-filter: blur(12px);
+  transition: all var(--transition);
+}
+.stat-pill:hover {
+  background: var(--blue-dim);
+  border-color: var(--blue);
+  color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.hero-ctas {
+  display: flex;
+  gap: clamp(8px,2vw,14px);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--blue);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px 24px;
+  transition: all var(--transition);
+  box-shadow: 0 0 24px var(--blue-glow);
+  display: inline-block;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 40px var(--blue-glow);
+}
+
+.btn-ghost {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: transparent;
+  border: 1px solid var(--blue);
+  border-radius: var(--radius-sm);
+  padding: 12px 24px;
+  transition: all var(--transition);
+  display: inline-block;
+}
+.btn-ghost:hover {
+  background: var(--blue-dim);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 30px rgba(0,212,255,0.2);
+}
+
+/* ============================================================
+   SECTION BASE
+============================================================ */
+section {
+  position: relative;
+  z-index: 10;
+  padding: clamp(64px,10vh,120px) clamp(16px,5vw,48px);
+}
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.section-tag {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.section-tag::before {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--blue);
+  display: block;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 44px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+.section-title em {
+  font-style: normal;
+  color: var(--blue);
+}
+
+.section-subtitle {
+  font-size: clamp(14px,1.8vw,16px);
+  color: var(--text-dim);
+  max-width: 620px;
+  margin-bottom: 56px;
+  line-height: 1.7;
+}
+
+/* reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================================
+   ABOUT
+============================================================ */
+#about { background: var(--bg2); }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+@media (max-width: 768px) {
+  .about-grid { grid-template-columns: 1fr; }
+}
+
+.about-text p {
+  color: var(--text-dim);
+  font-size: clamp(14px,1.6vw,16px);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+.about-text p:last-child { margin-bottom: 0; }
+.about-text strong { color: var(--blue); font-weight: 600; }
+
+.about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.highlight-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  backdrop-filter: blur(10px);
+  transition: all var(--transition);
+}
+.highlight-card:hover {
+  border-color: var(--blue);
+  background: var(--blue-dim);
+  transform: translateX(6px);
+}
+.highlight-card i {
+  color: var(--blue);
+  font-size: 18px;
+  width: 24px;
+  flex-shrink: 0;
+}
+.highlight-card strong {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  display: block;
+  margin-bottom: 2px;
+}
+.highlight-card span {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+/* ============================================================
+   EXPERTISE
+============================================================ */
+#expertise { background: var(--bg); }
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+}
+
+.expertise-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: clamp(20px,3vw,28px) clamp(16px,2vw,20px);
+  text-align: center;
+  backdrop-filter: blur(16px);
+  transition: all var(--transition);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+.expertise-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--blue-dim) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.expertise-card:hover::before { opacity: 1; }
+.expertise-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px var(--blue-glow);
+}
+.expertise-card i {
+  font-size: clamp(22px,3vw,28px);
+  color: var(--blue);
+  margin-bottom: 12px;
+  display: block;
+  position: relative;
+}
+.expertise-card h3 {
+  font-family: var(--font-ui);
+  font-size: clamp(13px,1.4vw,15px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text);
+  position: relative;
+}
+
+/* ============================================================
+   PROJECTS
+============================================================ */
+#projects { background: var(--bg2); }
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(260px, 30vw, 340px), 1fr));
+  gap: clamp(16px, 2.5vw, 28px);
+}
+
+.project-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: clamp(22px,3vw,32px);
+  backdrop-filter: blur(16px);
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.project-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  transform: scaleX(0);
+  transition: transform var(--transition);
+}
+.project-card:hover::after { transform: scaleX(1); }
+.project-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-8px);
+  box-shadow: 0 16px 50px rgba(0,212,255,0.15);
+}
+
+.project-name {
+  font-family: var(--font-display);
+  font-size: clamp(16px,2vw,20px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+}
+
+.project-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--blue-dim);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  padding: 4px 14px;
+  width: fit-content;
+}
+.project-role i { font-size: 10px; color: var(--blue); }
+
+.project-desc {
+  font-size: clamp(13px,1.4vw,14px);
+  color: var(--text-dim);
+  line-height: 1.7;
+  flex: 1;
+}
+
+.project-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.project-highlights li {
+  font-size: 13px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  list-style: none;
+}
+.project-highlights li::before {
+  content: '▸';
+  color: var(--blue);
+  font-size: 10px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.project-cta {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap var(--transition);
+  margin-top: 4px;
+}
+.project-card:hover .project-cta { gap: 10px; }
+
+/* ============================================================
+   STREAMER COLLABORATIONS
+============================================================ */
+#collaborations { background: var(--bg); }
+
+.collab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(260px,35vw,420px), 1fr));
+  gap: clamp(16px,3vw,32px);
+}
+
+.collab-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: clamp(28px,4vw,40px);
+  backdrop-filter: blur(16px);
+  transition: all var(--transition);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.collab-card::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(from 0deg, transparent 60%, var(--blue-dim) 80%, transparent 100%);
+  animation: rotateBorder 6s linear infinite;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.collab-card:hover::before { opacity: 1; }
+.collab-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-8px);
+  box-shadow: 0 16px 60px rgba(0,212,255,0.18);
+}
+@keyframes rotateBorder { to { transform: rotate(360deg); } }
+
+.collab-icon {
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  background: var(--blue-dim);
+  border: 2px solid var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 28px;
+  color: var(--blue);
+  position: relative;
+  box-shadow: 0 0 24px var(--blue-glow);
+}
+
+.collab-name {
+  font-family: var(--font-display);
+  font-size: clamp(18px,2.5vw,24px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.collab-type {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+
+.collab-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.collab-tag {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  padding: 4px 12px;
+}
+
+/* ============================================================
+   SERVICES
+============================================================ */
+#services { background: var(--bg2); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(200px,22vw,260px), 1fr));
+  gap: clamp(14px,2vw,22px);
+}
+
+.service-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: clamp(22px,3vw,30px) clamp(18px,2.5vw,24px);
+  backdrop-filter: blur(16px);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--blue), transparent);
+  transform: scaleX(0);
+  transition: transform var(--transition);
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover {
+  border-color: rgba(0,212,255,0.35);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(0,212,255,0.12);
+}
+
+.service-icon {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-dim);
+  border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px;
+  font-size: 20px;
+  color: var(--blue);
+  transition: all var(--transition);
+}
+.service-card:hover .service-icon {
+  background: var(--blue);
+  color: var(--black);
+  box-shadow: 0 0 20px var(--blue-glow);
+}
+
+.service-card h3 {
+  font-family: var(--font-ui);
+  font-size: clamp(14px,1.6vw,16px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.service-card p {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   PROOF OF WORK
+============================================================ */
+#proof { background: var(--bg); }
+
+.proof-inner {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.proof-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: clamp(36px,6vw,64px) clamp(24px,5vw,56px);
+  backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition);
+}
+.proof-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(var(--radius) + 2px);
+  background: linear-gradient(135deg, var(--blue), transparent, var(--blue));
+  z-index: -1;
+  opacity: 0.25;
+  animation: borderPulse 3s ease-in-out infinite;
+}
+@keyframes borderPulse {
+  0%,100% { opacity: 0.2; }
+  50% { opacity: 0.5; }
+}
+.proof-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(0,212,255,0.18);
+}
+
+.proof-spider {
+  font-size: 56px;
+  color: var(--blue);
+  margin-bottom: 20px;
+  animation: float 4s ease-in-out infinite;
+}
+
+.proof-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px,4vw,34px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.proof-title span { color: var(--blue); }
+
+.proof-desc {
+  font-size: clamp(14px,1.6vw,16px);
+  color: var(--text-dim);
+  line-height: 1.7;
+  max-width: 500px;
+  margin: 0 auto 32px;
+}
+
+.proof-metrics {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px,4vw,48px);
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.metric {
+  text-align: center;
+}
+.metric-num {
+  font-family: var(--font-display);
+  font-size: clamp(22px,4vw,36px);
+  font-weight: 700;
+  color: var(--blue);
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.metric-label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* ============================================================
+   SOCIAL HUB
+============================================================ */
+#social { background: var(--bg2); }
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(clamp(220px,28vw,320px), 1fr));
+  gap: clamp(14px,2.5vw,24px);
+}
+
+.social-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: clamp(24px,3.5vw,36px);
+  backdrop-filter: blur(16px);
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+.social-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-8px);
+  box-shadow: 0 16px 50px rgba(0,212,255,0.18);
+  background: var(--blue-dim);
+}
+
+.social-icon {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: var(--blue-dim);
+  border: 2px solid var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  color: var(--blue);
+  transition: all var(--transition);
+  box-shadow: 0 0 20px var(--blue-glow);
+}
+.social-card:hover .social-icon {
+  background: var(--blue);
+  color: var(--black);
+  transform: scale(1.1);
+}
+
+.social-platform {
+  font-family: var(--font-display);
+  font-size: clamp(15px,2vw,18px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text);
+}
+.social-handle {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--blue);
+}
+.social-desc {
+  font-size: 13px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   TESTIMONIALS
+============================================================ */
+#testimonials { background: var(--bg); }
+
+.testimonial-slider {
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-track {
+  display: flex;
+  gap: 0;
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+.testimonial-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: clamp(24px,4vw,40px);
+  backdrop-filter: blur(16px);
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.testimonial-quote {
+  font-size: clamp(14px,1.8vw,18px);
+  color: var(--text);
+  line-height: 1.75;
+  font-style: italic;
+  margin-bottom: 24px;
+  position: relative;
+}
+.testimonial-quote::before {
+  content: '"';
+  font-family: var(--font-display);
+  font-size: 80px;
+  color: var(--blue);
+  opacity: 0.25;
+  position: absolute;
+  top: -24px; left: -10px;
+  line-height: 1;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.author-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--blue-dim);
+  border: 2px solid var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+.author-name {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  display: block;
+}
+.author-role {
+  font-size: 13px;
+  color: var(--blue);
+}
+
+.slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+.slider-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text-dim);
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+}
+.slider-btn:hover {
+  background: var(--blue-dim);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.slider-dots {
+  display: flex;
+  gap: 8px;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.dot.active {
+  background: var(--blue);
+  width: 20px;
+  border-radius: 3px;
+  box-shadow: 0 0 8px var(--blue-glow);
+}
+
+/* ============================================================
+   CONTACT
+============================================================ */
+#contact { background: var(--bg2); }
+
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px,5vw,64px);
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .contact-wrap { grid-template-columns: 1fr; }
+}
+
+.contact-info h3 {
+  font-family: var(--font-display);
+  font-size: clamp(20px,3vw,28px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+.contact-info p {
+  font-size: clamp(14px,1.5vw,15px);
+  color: var(--text-dim);
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+.contact-services {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.contact-service-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-dim);
+}
+.contact-service-item i {
+  color: var(--blue);
+  width: 16px;
+  flex-shrink: 0;
+}
+
+.contact-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  transition: all var(--transition);
+  text-decoration: none;
+}
+.contact-btn-tg {
+  background: var(--blue-dim);
+  border: 1px solid var(--blue);
+  color: var(--blue);
+}
+.contact-btn-x {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+}
+.contact-btn-spider {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+}
+.contact-btn:hover {
+  transform: translateX(6px);
+  box-shadow: 4px 0 24px rgba(0,212,255,0.15);
+}
+.contact-btn-tg:hover { box-shadow: 4px 0 24px var(--blue-glow); }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer {
+  position: relative;
+  z-index: 10;
+  background: var(--bg);
+  border-top: 1px solid var(--glass-border);
+  padding: clamp(40px,6vw,64px) clamp(16px,5vw,48px) 32px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: clamp(18px,2.5vw,24px);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--blue);
+}
+.footer-roles {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.footer-role {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  padding: 3px 10px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.footer-link {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-dim);
+  font-size: 16px;
+  transition: all var(--transition);
+  text-decoration: none;
+}
+.footer-link:hover {
+  background: var(--blue-dim);
+  border-color: var(--blue);
+  color: var(--blue);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px var(--blue-glow);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 24px;
+}
+.footer-copy {
+  font-size: 13px;
+  color: var(--text-faint);
+}
+.footer-copy span { color: var(--blue); }
+
+#back-to-top {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--blue-dim);
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+#back-to-top:hover {
+  background: var(--blue);
+  color: var(--black);
+  box-shadow: 0 0 20px var(--blue-glow);
+}
+
+/* ============================================================
+   RESPONSIVE MEDIA QUERIES
+============================================================ */
+@media (max-width: 1024px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+}
+
+@media (max-width: 640px) {
+  .projects-grid { grid-template-columns: 1fr; }
+  .collab-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .social-grid { grid-template-columns: 1fr; }
+  .expertise-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 380px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .expertise-grid { grid-template-columns: 1fr; }
+  .hero-ctas { flex-direction: column; align-items: center; }
+}
+
+/* ============================================================
+   SCROLLBAR
+============================================================ */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- Animated canvas background -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ========== NAVBAR ========== -->
+<nav id="navbar">
+  <div class="nav-logo">VICDAHUSTULA</div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#collaborations">Collabs</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Feedback</a></li>
+    <li><a href="#social">Social Hub</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="theme-toggle" title="Toggle theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#hero" class="mobile-link">Home</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#expertise" class="mobile-link">Expertise</a>
+  <a href="#projects" class="mobile-link">Projects</a>
+  <a href="#collaborations" class="mobile-link">Collaborations</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#testimonials" class="mobile-link">Community Feedback</a>
+  <a href="#social" class="mobile-link">Social Hub</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section id="hero">
+  <div class="hero-banner" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="profile-wrap reveal">
+    <div class="profile-ring">
+      <img src="https://pbs.twimg.com/profile_images/2020813188166819840/7xC4HqjF_400x400.jpg" alt="VICDAHUSTULA profile photo" loading="eager">
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag reveal">Web3 Growth Specialist</div>
+    <h1 class="hero-name reveal">VICDAHUSTULA</h1>
+    <p class="hero-roles reveal">Web3 Management <span>•</span> Growth Strategist <span>•</span> Marketing Specialist</p>
+    <p class="hero-desc reveal">Helping Web3 projects, creators, and communities scale through strategic marketing, audience growth, community building, and ecosystem expansion.</p>
+    <div class="hero-stats reveal">
+      <span class="stat-pill">Growth Strategist</span>
+      <span class="stat-pill">Marketing Specialist</span>
+      <span class="stat-pill">KOL Management</span>
+      <span class="stat-pill">Community Expansion</span>
+    </div>
+    <div class="hero-ctas reveal">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#proof" class="btn-ghost">Proof of Work</a>
+      <a href="https://t.me/vicdahustula" target="_blank" rel="noopener" class="btn-ghost">Join Community</a>
+      <a href="#contact" class="btn-ghost">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-tag">Who I Am</div>
+    <h2 class="section-title">Web3 Growth <em>Architect</em></h2>
+    <p class="section-subtitle">Building scalable growth systems for the next generation of Web3 projects.</p>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p><strong>VICDAHUSTULA</strong> is a Web3 growth strategist, marketing specialist, and ecosystem builder with a focused approach to helping projects achieve sustainable, long-term growth.</p>
+        <p>With deep expertise in <strong>KOL marketing, influencer outreach, and community activation</strong>, he designs and executes campaigns that translate into real audience growth, user acquisition, and ecosystem engagement.</p>
+        <p>His work centers around creating <strong>scalable growth systems</strong> — combining strategic positioning, community management, and marketing operations to help Web3 projects build visibility, trust, and long-term loyalty at every stage of their journey.</p>
+      </div>
+      <div class="about-highlights reveal">
+        <div class="highlight-card">
+          <i class="fa-solid fa-chart-line"></i>
+          <div>
+            <strong>Growth Strategy</strong>
+            <span>Scalable, data-informed growth frameworks for Web3 projects</span>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <i class="fa-solid fa-users"></i>
+          <div>
+            <strong>Community Building</strong>
+            <span>Building loyal, engaged communities across Web3 ecosystems</span>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <i class="fa-solid fa-handshake"></i>
+          <div>
+            <strong>KOL & Influencer Marketing</strong>
+            <span>Connecting projects with the right voices to amplify reach</span>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <i class="fa-solid fa-bullhorn"></i>
+          <div>
+            <strong>Brand & Campaign Management</strong>
+            <span>Positioning brands and executing high-impact marketing campaigns</span>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <i class="fa-solid fa-network-wired"></i>
+          <div>
+            <strong>Strategic Partnerships</strong>
+            <span>Forming ecosystem alliances that drive mutual growth</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== EXPERTISE ========== -->
+<section id="expertise">
+  <div class="section-inner">
+    <div class="section-tag">Core Skills</div>
+    <h2 class="section-title">Areas of <em>Expertise</em></h2>
+    <p class="section-subtitle">A full-stack Web3 growth skillset — from audience acquisition to ecosystem scaling.</p>
+    <div class="expertise-grid">
+      <div class="expertise-card reveal">
+        <i class="fa-solid fa-rocket"></i>
+        <h3>Growth Strategy</h3>
+      </div>
+      <div class="expertise-card reveal">
+        <i class="fa-solid fa-users"></i>
+        <h3>Community Building</h3>
+      </div>
+      <div class="expertise-card reveal">
+        <i class="fa-solid fa-star"></i>
+        <h3>KOL Marketing</h3>
+      </div>
+      <div class="expertise-card reveal">
+        <i class="fa-solid fa-share-nodes"></i>
+        <h3>Influencer Outreach</h3>
+      </div>
+      <div class="expertise-card reveal">
+        <i class="fa-solid fa-trademark"></i>
+        <h3>Brand Positioning</h3>
+      </div>
+      <div class="expertise-card reveal">
+        <i class="fa-solid fa-people-group"></i>
+        <h3>Community Management</h3>
+      </div>
+      <div class="expertise-card reveal">
+        <i class="fa-solid fa-user-plus"></i>
+        <h3>User Acquisition</h3>
+      </div>
+      <div class="expertise-card reveal">
+        <i class="fa-solid fa-bullseye"></i>
+        <h3>Campaign Execution</h3>
+      </div>
+      <div class="expertise-card reveal">
+        <i class="fa-solid fa-handshake"></i>
+        <h3>Partnership Development</h3>
+      </div>
+      <div class="expertise-card reveal">
+        <i class="fa-solid fa-gears"></i>
+        <h3>Marketing Operations</h3>
+      </div>
+      <div class="expertise-card reveal">
+        <i class="fa-solid fa-arrow-trend-up"></i>
+        <h3>Audience Growth</h3>
+      </div>
+      <div class="expertise-card reveal">
+        <i class="fa-solid fa-globe"></i>
+        <h3>Ecosystem Expansion</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROJECTS ========== -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-tag">Work History</div>
+    <h2 class="section-title">Projects &amp; <em>Experience</em></h2>
+    <p class="section-subtitle">Select collaborations across high-growth Web3 projects, protocols, and creator ecosystems.</p>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-name">ManicTrade</div>
+        <div class="project-role"><i class="fa-solid fa-circle"></i> Marketing KOL</div>
+        <p class="project-desc">Served as a Key Opinion Leader for ManicTrade, driving brand awareness and community interest through targeted content amplification, audience engagement, and strategic narrative positioning within crypto trading communities.</p>
+        <ul class="project-highlights">
+          <li>KOL content strategy and execution</li>
+          <li>Audience engagement and sentiment building</li>
+          <li>Strategic narrative positioning</li>
+          <li>Community interest amplification</li>
+        </ul>
+        <div class="project-cta">View Details <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-name">dumbmoneyywin</div>
+        <div class="project-role"><i class="fa-solid fa-circle"></i> Lead Growth Strategist</div>
+        <p class="project-desc">Led growth strategy for dumbmoneyywin, designing and executing a comprehensive growth roadmap focused on community expansion, user acquisition funnels, and engagement systems to drive ecosystem adoption.</p>
+        <ul class="project-highlights">
+          <li>Full growth roadmap design and execution</li>
+          <li>Community expansion systems</li>
+          <li>User acquisition funnel development</li>
+          <li>Ecosystem engagement frameworks</li>
+        </ul>
+        <div class="project-cta">View Details <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-name">hydefunX</div>
+        <div class="project-role"><i class="fa-solid fa-circle"></i> Growth Strategist</div>
+        <p class="project-desc">Deployed growth strategy initiatives for hydefunX, focusing on audience development, community activation, and strategic marketing campaigns to increase project visibility and ecosystem growth.</p>
+        <ul class="project-highlights">
+          <li>Audience development planning</li>
+          <li>Community activation campaigns</li>
+          <li>Strategic marketing execution</li>
+          <li>Project visibility and reach growth</li>
+        </ul>
+        <div class="project-cta">View Details <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-name">TheWizardOfSOL</div>
+        <div class="project-role"><i class="fa-solid fa-circle"></i> Marketing KOL</div>
+        <p class="project-desc">Acted as a Marketing KOL for TheWizardOfSOL Solana ecosystem project, amplifying project messaging, onboarding new community members, and building social proof through authentic content and audience advocacy.</p>
+        <ul class="project-highlights">
+          <li>Solana ecosystem-native content strategy</li>
+          <li>Community onboarding and retention</li>
+          <li>Social proof and trust building</li>
+          <li>Authentic KOL content amplification</li>
+        </ul>
+        <div class="project-cta">View Details <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-name">Strikdotgg</div>
+        <div class="project-role"><i class="fa-solid fa-circle"></i> Marketing KOL</div>
+        <p class="project-desc">Provided KOL marketing support for Strikdotgg, contributing to platform awareness campaigns, user growth initiatives, and community positioning across gaming and Web3 intersecting audiences.</p>
+        <ul class="project-highlights">
+          <li>Platform awareness campaigns</li>
+          <li>Web3 gaming community outreach</li>
+          <li>User growth and activation</li>
+          <li>Cross-audience community positioning</li>
+        </ul>
+        <div class="project-cta">View Details <i class="fa-solid fa-arrow-right"></i></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== STREAMER COLLABORATIONS ========== -->
+<section id="collaborations">
+  <div class="section-inner">
+    <div class="section-tag">Creator Economy</div>
+    <h2 class="section-title">Streamer <em>Collaborations</em></h2>
+    <p class="section-subtitle">Partnering with leading Web3 streamers and content creators to grow audiences and build engaged communities.</p>
+    <div class="collab-grid">
+
+      <div class="collab-card reveal">
+        <div class="collab-icon"><i class="fa-solid fa-video"></i></div>
+        <div class="collab-name">PnutsTV</div>
+        <div class="collab-type">Streaming Collaboration</div>
+        <p style="font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:18px;">Collaborated with PnutsTV to expand audience reach, drive community growth, and support the streaming ecosystem through targeted marketing strategies and audience development initiatives.</p>
+        <div class="collab-tags">
+          <span class="collab-tag">Community Growth</span>
+          <span class="collab-tag">Audience Expansion</span>
+          <span class="collab-tag">Marketing Support</span>
+          <span class="collab-tag">Content Strategy</span>
+        </div>
+      </div>
+
+      <div class="collab-card reveal">
+        <div class="collab-icon"><i class="fa-solid fa-broadcast-tower"></i></div>
+        <div class="collab-name">EZT_JayPrints</div>
+        <div class="collab-type">Streaming Collaboration</div>
+        <p style="font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:18px;">Partnered with EZT_JayPrints to support streaming growth, develop audience engagement pipelines, and build a loyal Web3-native community around the creator's brand and content ecosystem.</p>
+        <div class="collab-tags">
+          <span class="collab-tag">Streaming Ecosystem</span>
+          <span class="collab-tag">Audience Engagement</span>
+          <span class="collab-tag">Brand Development</span>
+          <span class="collab-tag">Community Building</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-tag">What I Offer</div>
+    <h2 class="section-title">Services &amp; <em>Offerings</em></h2>
+    <p class="section-subtitle">End-to-end Web3 growth services designed to scale your project from zero to ecosystem.</p>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-rocket"></i></div>
+        <h3>Web3 Project Marketing</h3>
+        <p>Full-scope marketing for Web3 launches, protocols, and platforms — from strategy to execution.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Growth Strategy Consulting</h3>
+        <p>Bespoke growth roadmaps built around your project's stage, audience, and ecosystem goals.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-users"></i></div>
+        <h3>Community Building</h3>
+        <p>Building thriving, engaged Web3 communities on Telegram, Discord, and X from the ground up.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-star"></i></div>
+        <h3>KOL Campaign Management</h3>
+        <p>Curating and managing KOL partnerships that generate authentic reach and trusted project advocacy.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-share-nodes"></i></div>
+        <h3>Influencer Marketing</h3>
+        <p>Connecting your project with the right influencers to amplify narrative and drive community growth.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h3>Partnership Development</h3>
+        <p>Identifying and negotiating ecosystem partnerships that create sustainable, compounding growth.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-globe"></i></div>
+        <h3>Ecosystem Growth</h3>
+        <p>Expanding your project's presence across the broader Web3 landscape through strategic positioning.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fa-solid fa-bullhorn"></i></div>
+        <h3>Brand Awareness Campaigns</h3>
+        <p>Creating high-impact awareness campaigns that establish credibility and generate lasting visibility.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROOF OF WORK ========== -->
+<section id="proof">
+  <div class="section-inner">
+    <div class="proof-inner">
+      <div class="section-tag" style="justify-content:center">Verified Work</div>
+      <h2 class="section-title" style="text-align:center">Proof of <em>Work</em></h2>
+      <p class="section-subtitle" style="text-align:center;margin-left:auto;margin-right:auto">Transparent record of community contributions, growth campaigns, and real-world Web3 work.</p>
+      <div class="proof-card reveal">
+        <div class="proof-spider"><i class="fa-solid fa-spider"></i></div>
+        <div class="proof-title">Spider Cabal <span>Work Proof</span></div>
+        <p class="proof-desc">A dedicated community channel showcasing verified proof of work, campaign results, and real growth activities across Web3 projects and collaborations.</p>
+        <div class="proof-metrics">
+          <div class="metric">
+            <span class="metric-num">5+</span>
+            <span class="metric-label">Projects</span>
+          </div>
+          <div class="metric">
+            <span class="metric-num">KOL</span>
+            <span class="metric-label">Campaigns</span>
+          </div>
+          <div class="metric">
+            <span class="metric-num">Live</span>
+            <span class="metric-label">Community</span>
+          </div>
+        </div>
+        <a href="https://t.me/spidercabal_workproof" target="_blank" rel="noopener" class="btn-primary">Access Spider Cabal Community <i class="fa-solid fa-arrow-up-right-from-square" style="margin-left:8px;font-size:12px"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SOCIAL HUB ========== -->
+<section id="social">
+  <div class="section-inner">
+    <div class="section-tag">Connect</div>
+    <h2 class="section-title">Social <em>Hub</em></h2>
+    <p class="section-subtitle">Find me across Web3's most active communities and platforms.</p>
+    <div class="social-grid">
+      <a class="social-card reveal" href="https://t.me/vicdahustula" target="_blank" rel="noopener">
+        <div class="social-icon"><i class="fa-brands fa-telegram"></i></div>
+        <div class="social-platform">Telegram</div>
+        <div class="social-handle">@vicdahustula</div>
+        <p class="social-desc">Direct message for collaboration requests, partnership discussions, and growth consulting.</p>
+      </a>
+      <a class="social-card reveal" href="https://x.com/vicdahustula?s=20" target="_blank" rel="noopener">
+        <div class="social-icon"><i class="fa-brands fa-x-twitter"></i></div>
+        <div class="social-platform">X (Twitter)</div>
+        <div class="social-handle">@vicdahustula</div>
+        <p class="social-desc">Follow for Web3 insights, growth marketing threads, and ecosystem updates.</p>
+      </a>
+      <a class="social-card reveal" href="https://t.me/spidercabal_workproof" target="_blank" rel="noopener">
+        <div class="social-icon"><i class="fa-solid fa-spider"></i></div>
+        <div class="social-platform">Spider Cabal</div>
+        <div class="social-handle">Work Proof Community</div>
+        <p class="social-desc">Join the Spider Cabal community to see verified work history, campaign proof, and project results.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-tag">Community Feedback</div>
+    <h2 class="section-title">What the <em>Community</em> Says</h2>
+    <p class="section-subtitle">Feedback from collaborators and community members. <em style="color:var(--text-faint);font-size:13px">Note: These represent community perspectives, not verified endorsements.</em></p>
+    <div class="testimonial-slider reveal" id="testimonial-slider">
+      <div class="testimonial-track" id="testimonial-track">
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">Working with VicDaHustula on our KOL campaign was seamless. He understood the Web3 space deeply and brought quality voices that genuinely connected with our audience and expanded our community reach significantly.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MT</div>
+            <div>
+              <span class="author-name">ManicTrade Community</span>
+              <span class="author-role">Marketing Campaign Collaboration</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">Vic's growth strategy was comprehensive and practical. He identified the right levers for our project and helped us build a sustainable audience rather than just chasing numbers. Highly recommended for any Web3 project looking to scale.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">DM</div>
+            <div>
+              <span class="author-name">dumbmoneyywin Community</span>
+              <span class="author-role">Lead Growth Strategy</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">VicDaHustula brought genuine energy and Web3-native marketing expertise to our project. His approach to community building is authentic and results-oriented — the kind of collaborator every Web3 project needs.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">HX</div>
+            <div>
+              <span class="author-name">hydefunX Community</span>
+              <span class="author-role">Growth Strategy Partnership</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">The streaming collaboration with Vic helped us grow our community in ways that felt organic and sustainable. He understood our audience and brought the right marketing support to amplify our content and expand our reach.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">PN</div>
+            <div>
+              <span class="author-name">PnutsTV Community</span>
+              <span class="author-role">Streamer Collaboration</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" id="prev-btn"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="slider-dots" id="slider-dots"></div>
+      <button class="slider-btn" id="next-btn"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Let's <em>Collaborate</em></h2>
+    <p class="section-subtitle">Ready to grow your Web3 project? Reach out to discuss collaboration, consulting, or partnerships.</p>
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <h3>Available For</h3>
+        <p>Open to new Web3 collaborations, consulting engagements, and community partnerships. Let's build something that scales.</p>
+        <div class="contact-services">
+          <div class="contact-service-item"><i class="fa-solid fa-rocket"></i> Web3 Project Marketing</div>
+          <div class="contact-service-item"><i class="fa-solid fa-chart-line"></i> Growth Strategy Consulting</div>
+          <div class="contact-service-item"><i class="fa-solid fa-users"></i> Community Building</div>
+          <div class="contact-service-item"><i class="fa-solid fa-star"></i> KOL Campaign Management</div>
+          <div class="contact-service-item"><i class="fa-solid fa-share-nodes"></i> Influencer Marketing</div>
+          <div class="contact-service-item"><i class="fa-solid fa-globe"></i> Ecosystem Growth</div>
+        </div>
+      </div>
+      <div class="contact-btns reveal">
+        <a href="https://t.me/vicdahustula" target="_blank" rel="noopener" class="contact-btn contact-btn-tg">
+          <i class="fa-brands fa-telegram" style="font-size:20px"></i>
+          <div>
+            <strong style="display:block;font-size:15px">Message on Telegram</strong>
+            <span style="font-size:12px;font-weight:400;color:var(--text-dim)">Fastest response</span>
+          </div>
+        </a>
+        <a href="https://x.com/vicdahustula?s=20" target="_blank" rel="noopener" class="contact-btn contact-btn-x">
+          <i class="fa-brands fa-x-twitter" style="font-size:20px"></i>
+          <div>
+            <strong style="display:block;font-size:15px">Follow on X</strong>
+            <span style="font-size:12px;font-weight:400;color:var(--text-dim)">Stay updated</span>
+          </div>
+        </a>
+        <a href="https://t.me/spidercabal_workproof" target="_blank" rel="noopener" class="contact-btn contact-btn-spider">
+          <i class="fa-solid fa-spider" style="font-size:20px"></i>
+          <div>
+            <strong style="display:block;font-size:15px">Join Spider Cabal</strong>
+            <span style="font-size:12px;font-weight:400;color:var(--text-dim)">Proof of work community</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">VICDAHUSTULA</div>
+        <div class="footer-roles">
+          <span class="footer-role">Web3 Growth Strategist</span>
+          <span class="footer-role">Marketing Specialist</span>
+          <span class="footer-role">Community Builder</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://t.me/vicdahustula" target="_blank" rel="noopener" class="footer-link" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+        <a href="https://x.com/vicdahustula?s=20" target="_blank" rel="noopener" class="footer-link" title="X/Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="https://t.me/spidercabal_workproof" target="_blank" rel="noopener" class="footer-link" title="Spider Cabal"><i class="fa-solid fa-spider"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 <span>VICDAHUSTULA</span>. All rights reserved. Built for Web3.</p>
+      <button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top"><i class="fa-solid fa-chevron-up"></i></button>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+   JAVASCRIPT
+============================================================ -->
+<script>
+// ── Canvas background ──────────────────────────────────────────
+(function() {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles = [], lines = [], frame = 0;
+  const BLUE = '#00D4FF';
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Particles
+  for (let i = 0; i < 80; i++) {
+    particles.push({
+      x: Math.random() * 2000,
+      y: Math.random() * 2000,
+      vx: (Math.random() - 0.5) * 0.3,
+      vy: (Math.random() - 0.5) * 0.3,
+      r: Math.random() * 1.5 + 0.3,
+      a: Math.random() * 0.5 + 0.1
+    });
+  }
+
+  function drawGrid() {
+    const theme = document.documentElement.getAttribute('data-theme');
+    const alpha = theme === 'light' ? 0.04 : 0.03;
+    ctx.strokeStyle = `rgba(0,212,255,${alpha})`;
+    ctx.lineWidth = 0.5;
+    const spacing = 60;
+    for (let x = 0; x < W; x += spacing) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += spacing) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+  }
+
+  function drawParticles() {
+    const theme = document.documentElement.getAttribute('data-theme');
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      const pulse = Math.sin(frame * 0.02 + p.a * 10) * 0.3 + 0.7;
+      const alpha = theme === 'light' ? p.a * 0.4 * pulse : p.a * pulse;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,212,255,${alpha})`;
+      ctx.fill();
+    });
+
+    // Connect nearby
+    const maxDist = 120;
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const d = Math.sqrt(dx*dx + dy*dy);
+        if (d < maxDist) {
+          const alpha = theme === 'light'
+            ? (1 - d/maxDist) * 0.06
+            : (1 - d/maxDist) * 0.12;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(0,212,255,${alpha})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function drawEnergyWaves() {
+    const theme = document.documentElement.getAttribute('data-theme');
+    const maxR = 200;
+    const t = frame * 0.008;
+    for (let i = 0; i < 2; i++) {
+      const r = ((t + i * 0.5) % 1) * maxR;
+      const alpha = theme === 'light'
+        ? (1 - r/maxR) * 0.04
+        : (1 - r/maxR) * 0.08;
+      ctx.beginPath();
+      ctx.arc(W * 0.5, H * 0.45, r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(0,212,255,${alpha})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    drawGrid();
+    drawEnergyWaves();
+    drawParticles();
+    frame++;
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+// ── Theme toggle ───────────────────────────────────────────────
+const themeToggle = document.getElementById('theme-toggle');
+const html = document.documentElement;
+let theme = localStorage.getItem('theme') || 'dark';
+html.setAttribute('data-theme', theme);
+
+themeToggle.addEventListener('click', () => {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', theme);
+  localStorage.setItem('theme', theme);
+});
+
+// ── Navbar scroll shrink + active section ──────────────────────
+const navbar = document.getElementById('navbar');
+const sections = document.querySelectorAll('section[id], #hero');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('shrink', window.scrollY > 60);
+
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 100) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+
+// ── Mobile nav ──────────────────────────────────────────────────
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobile-nav');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileNav.classList.toggle('open');
+});
+document.querySelectorAll('.mobile-link').forEach(a => {
+  a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+  });
+});
+
+// ── Scroll reveal ───────────────────────────────────────────────
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => obs.observe(el));
+
+// ── Staggered reveal for grids ──────────────────────────────────
+function staggerReveal(gridSelector, delay=80) {
+  const grids = document.querySelectorAll(gridSelector);
+  grids.forEach(grid => {
+    const cards = grid.querySelectorAll('.reveal');
+    const gridObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          cards.forEach((card, i) => {
+            setTimeout(() => card.classList.add('visible'), i * delay);
+          });
+          gridObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    gridObs.observe(grid);
+  });
+}
+staggerReveal('.expertise-grid', 60);
+staggerReveal('.projects-grid', 100);
+staggerReveal('.services-grid', 70);
+staggerReveal('.social-grid', 90);
+staggerReveal('.collab-grid', 100);
+
+// ── Testimonial Slider ─────────────────────────────────────────
+const track = document.getElementById('testimonial-track');
+const dotsContainer = document.getElementById('slider-dots');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const cards = track.querySelectorAll('.testimonial-card');
+let current = 0;
+let autoInterval;
+
+cards.forEach((_, i) => {
+  const dot = document.createElement('button');
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.setAttribute('aria-label', `Go to slide ${i+1}`);
+  dot.addEventListener('click', () => goTo(i));
+  dotsContainer.appendChild(dot);
+});
+
+function goTo(idx) {
+  current = (idx + cards.length) % cards.length;
+  track.style.transform = `translateX(-${current * 100}%)`;
+  dotsContainer.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  clearInterval(autoInterval);
+  autoInterval = setInterval(() => goTo(current + 1), 5000);
+}
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+autoInterval = setInterval(() => goTo(current + 1), 5000);
+</script>
+</body>
+</html>
